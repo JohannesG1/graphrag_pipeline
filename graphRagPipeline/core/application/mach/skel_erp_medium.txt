@@ -1,0 +1,233 @@
+# Kuratiertes ERP-Profil aus dem lokalen erp_manual/BHB-Modell, ePO 5.2
+# (Catalogue, Ordering, Fulfilment, Invoicing, Payment), schema.org HowTo
+# sowie kleinen ORG-, PROV-/DCTERMS- und SKOS-inspirierten Ausschnitten.
+# Externe Begriffe werden semantisch uebernommen, aber auf das lokale
+# HardcodedOntology-Modell ohne Datatype-Properties und OWL-Axiome reduziert.
+
+## Klassen (Klasse < Oberklasse -- Label -- Beschreibung)
+Entity -- Entität -- Beliebiges identifizierbares Element des ERP-Wissensgraphen.
+BusinessObject < Entity -- Geschäftsobjekt -- Fachlicher Datengegenstand unabhängig von seiner technischen Darstellung.
+BusinessDocument < BusinessObject -- Geschäftsbeleg -- Fachlicher Beleg mit Lebenszyklus und Status.
+AccountingDocument < BusinessDocument -- Buchhaltungsbeleg -- Beleg mit buchhalterischer Wirkung.
+BankDocument < AccountingDocument -- Bankbeleg -- Buchhaltungsbeleg für einen Bankvorgang.
+DocumentLine < BusinessObject -- Belegposition -- Einzelne fachliche Position eines Geschäftsbelegs.
+MasterData < BusinessObject -- Stammdaten -- Längerfristig verwendete fachliche Grunddaten.
+Catalogue < BusinessDocument -- Katalog -- Elektronisch verarbeitbare Zusammenstellung angebotener Artikel.
+CatalogueLine < DocumentLine -- Katalogposition -- Konditionen und Spezifikation eines angebotenen Artikels.
+Contract < BusinessDocument -- Vertrag -- Verbindliche Vereinbarung zwischen beteiligten Parteien.
+Order < BusinessDocument -- Bestellung -- Formale Anforderung von Waren, Leistungen oder Arbeiten.
+OrderLine < DocumentLine -- Bestellposition -- Einzelne in einer Bestellung angeforderte Position.
+OrderResponse < BusinessDocument -- Bestellantwort -- Annahme, Ablehnung oder Änderungsvorschlag zu einer Bestellung.
+OrderResponseLine < DocumentLine -- Bestellantwortposition -- Antwort auf eine einzelne Bestellposition.
+OrderChange < BusinessDocument -- Bestelländerung -- Formale Änderung einer bestehenden Bestellung.
+OrderCancellation < BusinessDocument -- Bestellstornierung -- Formale Aufhebung einer bestehenden Bestellung.
+DespatchAdvice < BusinessDocument -- Versandanzeige -- Mitteilung über Versand oder Leistungsausführung.
+DespatchLine < DocumentLine -- Versandposition -- Erfüllungsinformation zu einer Bestellposition.
+ReceiptAdvice < BusinessDocument -- Empfangsbestätigung -- Bestätigung über erhaltene Waren oder Leistungen.
+ReceiptAdviceLine < DocumentLine -- Empfangsposition -- Empfangsinformation zu einer Versandposition.
+Invoice < AccountingDocument -- Rechnung -- Zahlungsforderung für gelieferte Waren oder Leistungen.
+InvoiceLine < DocumentLine -- Rechnungsposition -- Einzelne abgerechnete Ware oder Leistung.
+CreditNote < AccountingDocument -- Gutschrift -- Beleg zur Verringerung oder Aufhebung einer Forderung.
+CreditNoteLine < DocumentLine -- Gutschriftsposition -- Einzelne Position einer Gutschrift.
+RemittanceAdvice < AccountingDocument -- Zahlungsavis -- Beleg zur Zuordnung einer Zahlung zu Forderungen.
+Payment < BusinessObject -- Zahlung -- Übertragung eines Geldbetrags zur Begleichung einer Forderung.
+Posting < BusinessObject -- Buchung -- Kontenwirksamer Eintrag im Rechnungswesen.
+Item < MasterData -- Artikel -- Beschaffbares Produkt, Werk oder Dienstleistung.
+ItemProperty < MasterData -- Artikeleigenschaft -- Klassifizierte Eigenschaft eines Artikels.
+Price < BusinessObject -- Preis -- Geldbetrag, der für einen Artikel verlangt oder gewährt wird.
+Quantity < BusinessObject -- Menge -- Quantifizierter Wert mit optionaler Einheit.
+MonetaryValue < BusinessObject -- Geldwert -- Betrag in einer angegebenen Währung.
+TaxInformation < BusinessObject -- Steuerinformation -- Angaben zu Steuerart, Satz oder Befreiung.
+PaymentInstructionsInformation < BusinessObject -- Zahlungsinformation -- Angaben zur erwarteten oder erfolgten Zahlung.
+DeliveryInformation < BusinessObject -- Lieferinformation -- Angaben zu Ziel, Zeitpunkt und Bedingungen einer Lieferung.
+LedgerAccount < MasterData -- Sachkonto -- Konto zur systematischen Erfassung von Buchungen.
+CostCenter < MasterData -- Kostenstelle -- Organisatorischer Bezugsort für Kosten.
+Project < BusinessObject -- Projekt -- Fachlicher Bezugsrahmen für Vorgänge und Belege.
+Agent < Entity -- Akteur -- Handelnde Person oder Organisation.
+Person < Agent -- Person -- Menschlicher Akteur.
+User < Person -- Benutzer -- Person mit Zugang zum ERP-System.
+Organization < Agent -- Organisation -- Organisierter Verbund von Personen oder Einheiten.
+OrganizationalUnit < Organization -- Organisationseinheit -- Abgegrenzter Teil einer Organisation.
+UserGroup < Organization -- Benutzergruppe -- Zusammenfassung von Benutzern für Aufgaben oder Rechte.
+Role < Entity -- Rolle -- Funktion eines Akteurs in einem fachlichen Kontext.
+UserRole < Role -- Benutzerrolle -- Rolle zur Zuweisung von ERP-Aufgaben oder Berechtigungen.
+Buyer < Role -- Käufer -- Rolle auf der beschaffenden Seite.
+Seller < Role -- Verkäufer -- Rolle auf der liefernden oder verkaufenden Seite.
+Payee < Role -- Zahlungsempfänger -- Rolle des Empfängers einer Zahlung.
+Consignee < Role -- Warenempfänger -- Rolle des Empfängers einer Lieferung.
+Invoicee < Role -- Rechnungsempfänger -- Rolle, die Rechnungen empfängt und verarbeitet.
+Despatcher < Role -- Versender -- Rolle, die Waren versendet oder Leistungsausführung meldet.
+Carrier < Role -- Frachtführer -- Rolle für physischen Transport einer Lieferung.
+BusinessProcess < Entity -- Geschäftsprozess -- Fachlicher Ablauf aus Aktivitäten und Entscheidungen.
+Procedure < BusinessProcess -- Verfahren -- Beschriebener Ablauf zur Erreichung eines Ergebnisses.
+ApplicationCase < Procedure -- Anwendungsfall -- Im Handbuch beschriebene Variante eines Verfahrens.
+BusinessActivity < Entity -- Geschäftsaktivität -- Fachlich bedeutsame Handlung innerhalb eines Prozesses.
+ProcessStep < BusinessActivity -- Prozessschritt -- Geordnete Einzelhandlung innerhalb eines Verfahrens.
+HowTo < Procedure -- Anleitung -- Strukturierte Anleitung zur Durchführung einer Aufgabe.
+HowToSection < Procedure -- Anleitungsabschnitt -- Thematische Gruppe von Anleitungsschritten.
+HowToStep < ProcessStep -- Anleitungsschritt -- Konkrete Handlungsanweisung einer Anleitung.
+HowToTip < Entity -- Anleitungshinweis -- Ergänzender Hinweis oder Tipp zu einer Anleitung.
+HowToTool < Entity -- Hilfsmittel -- Für einen Anleitungsschritt verwendetes Werkzeug.
+HowToSupply < Entity -- Einsatzmittel -- Für einen Anleitungsschritt benötigte Ressource.
+ProcedureResult < Entity -- Verfahrensergebnis -- Beabsichtigtes fachliches Ergebnis eines Verfahrens.
+BusinessEvent < Entity -- Geschäftsereignis -- Fachliches Ereignis mit möglicher Prozesswirkung.
+Trigger < BusinessEvent -- Auslöser -- Ereignis, das einen Prozess oder Übergang startet.
+BusinessState < Entity -- Geschäftszustand -- Fachlich relevanter Zustand eines Objekts.
+DocumentStatus < BusinessState -- Belegstatus -- Zustand eines Geschäftsbelegs.
+StateTransition < Entity -- Zustandsübergang -- Gerichteter Wechsel zwischen zwei Zuständen.
+BusinessRule < Entity -- Geschäftsregel -- Belegte Vorgabe für Verhalten oder Gültigkeit.
+PermissionRule < BusinessRule -- Erlaubnisregel -- Regel, die eine Aktivität unter Bedingungen erlaubt.
+ProhibitionRule < BusinessRule -- Verbotsregel -- Regel, die eine Aktivität unter Bedingungen verbietet.
+ValidationRule < BusinessRule -- Validierungsregel -- Regel zur Prüfung von Daten oder Vorgängen.
+CalculationRule < BusinessRule -- Berechnungsregel -- Regel zur Herleitung einer Kennzahl oder eines Betrags.
+Condition < Entity -- Bedingung -- Prüfbarer Bestandteil einer Geschäftsregel.
+ConditionGroup < Condition -- Bedingungsgruppe -- Logische Verknüpfung mehrerer Bedingungen.
+Precondition < Condition -- Vorbedingung -- Bedingung vor Ausführung eines Ablaufs oder Schritts.
+Postcondition < Condition -- Nachbedingung -- Bedingung nach erfolgreicher Ausführung.
+ExceptionCondition < Condition -- Ausnahmebedingung -- Bedingung, unter der eine allgemeine Regel nicht gilt.
+ConfigurationScope < Entity -- Geltungsbereich -- Mandanten-, Modul- oder konfigurationsabhängiger Regelkontext.
+SoftwareArtifact < Entity -- Softwareartefakt -- Identifizierbarer Bestandteil der ERP-Anwendung.
+ERPModule < SoftwareArtifact -- ERP-Modul -- Fachlich abgegrenzter Teil der ERP-Anwendung.
+SoftwareFunction < SoftwareArtifact -- Softwarefunktion -- Aufrufbare Funktion oder Transaktion des ERP-Systems.
+Screen < SoftwareArtifact -- Maske -- Bildschirm, Dialog oder Register der Anwendung.
+FieldDefinition < SoftwareArtifact -- Felddefinition -- Beschriebenes Eingabe- oder Anzeigefeld einer Maske.
+UIControl < SoftwareArtifact -- Bedienelement -- Schaltfläche, Auswahl oder anderes interaktives Element.
+SystemMessage < SoftwareArtifact -- Systemmeldung -- Fehler-, Warn- oder Informationsmeldung der Anwendung.
+ConfigurationParameter < SoftwareArtifact -- Konfigurationsparameter -- Einstellung mit Einfluss auf Systemverhalten oder Regeln.
+Metric < Entity -- Kennzahl -- Berechnete oder ausgewiesene betriebswirtschaftliche Größe.
+SourceArtifact < Entity -- Quellenartefakt -- Identifizierbarer Bestandteil der Dokumentationsquelle.
+SourceDocument < SourceArtifact -- Quelldokument -- Handbuch oder andere dokumentarische Quelle.
+SourceRevision < SourceArtifact -- Quellenrevision -- Bestimmte Fassung eines Quelldokuments.
+SourceSection < SourceArtifact -- Quellenabschnitt -- Hierarchischer Abschnitt eines Quelldokuments.
+SourceTable < SourceArtifact -- Quellentabelle -- Strukturierte Tabelle innerhalb eines Quelldokuments.
+SourceTableRow < SourceArtifact -- Tabellenzeile -- Einzelne belegfähige Zeile einer Quellentabelle.
+Evidence < Entity -- Evidenz -- Konkreter Quellenbeleg für eine Aussage.
+ConceptScheme < Entity -- Begriffssystem -- Kontrollierter Namensraum für Fachbegriffe oder Codes.
+ControlledTerm < Entity -- Kontrollierter Begriff -- Begriff innerhalb eines festgelegten Begriffssystems.
+Identifier < Entity -- Kennung -- Stabile technische oder fachliche Identifikation.
+Location < Entity -- Ort -- Räumlicher Bezug eines Vorgangs oder Objekts.
+Address < Location -- Adresse -- Strukturierte postalische oder elektronische Ortsangabe.
+TimePeriod < Entity -- Zeitraum -- Zeitliches Intervall mit Anfang und Ende.
+
+## Properties (Property: Domain -> Range -- Label -- Beschreibung)
+relatedTo: Entity -> Entity -- Verwandt mit -- Allgemeine belegte Beziehung ohne spezifischeres Prädikat. -- symmetric
+partOf: Entity -> Entity -- Teil von -- Strukturelle oder fachliche Teil-Ganzes-Beziehung.
+hasPart: Entity -> Entity -- Hat Teil -- Enthält einen strukturellen oder fachlichen Bestandteil.
+hasIdentifier: Entity -> Identifier -- Hat Kennung -- Verknüpft ein Element mit seiner stabilen Kennung.
+hasStatus: BusinessObject -> BusinessState -- Hat Status -- Ordnet einem Geschäftsobjekt seinen Zustand zu.
+hasValidityPeriod: Entity -> TimePeriod -- Hat Gültigkeitszeitraum -- Begrenzt die zeitliche Gültigkeit eines Elements.
+locatedAt: Entity -> Location -- Befindet sich an -- Ordnet einem Element einen Ort zu.
+hasAddress: Organization -> Address -- Hat Adresse -- Ordnet einer Organisation eine Adresse zu.
+withinProject: BusinessObject -> Project -- Gehört zu Projekt -- Ordnet ein Geschäftsobjekt einem Projekt zu.
+partOfModule: SoftwareArtifact -> ERPModule -- Gehört zu Modul -- Ordnet ein Softwareartefakt einem ERP-Modul zu.
+containsFunction: ERPModule -> SoftwareFunction -- Enthält Funktion -- Ein Modul stellt eine Softwarefunktion bereit.
+containsScreen: SoftwareFunction -> Screen -- Enthält Maske -- Eine Softwarefunktion verwendet oder öffnet eine Maske.
+containsField: Screen -> FieldDefinition -- Enthält Feld -- Eine Maske zeigt eine Felddefinition an.
+containsControl: Screen -> UIControl -- Enthält Bedienelement -- Eine Maske enthält ein interaktives Bedienelement.
+implementsProcess: SoftwareFunction -> BusinessProcess -- Implementiert Prozess -- Eine Softwarefunktion unterstützt einen Geschäftsprozess.
+invokesFunction: ProcessStep -> SoftwareFunction -- Ruft Funktion auf -- Ein Prozessschritt verwendet eine Softwarefunktion.
+usesScreen: ProcessStep -> Screen -- Verwendet Maske -- Ein Prozessschritt wird in einer Maske ausgeführt.
+usesField: ProcessStep -> FieldDefinition -- Verwendet Feld -- Ein Prozessschritt liest oder bearbeitet ein Feld.
+usesControl: ProcessStep -> UIControl -- Verwendet Bedienelement -- Ein Prozessschritt betätigt ein Bedienelement.
+emitsMessage: SoftwareFunction, ProcessStep -> SystemMessage -- Erzeugt Meldung -- Eine Funktion oder ein Schritt erzeugt eine Systemmeldung.
+configuredBy: Entity -> ConfigurationParameter -- Konfiguriert durch -- Ein Verhalten hängt von einem Konfigurationsparameter ab.
+measures: Metric -> Entity -- Misst -- Eine Kennzahl beschreibt ein fachliches Element.
+containsProcess: ERPModule -> BusinessProcess -- Enthält Prozess -- Ein ERP-Modul umfasst einen Geschäftsprozess.
+hasActivity: BusinessProcess -> BusinessActivity -- Hat Aktivität -- Ein Geschäftsprozess umfasst eine fachliche Aktivität.
+hasProcedure: BusinessProcess -> Procedure -- Hat Verfahren -- Ein Geschäftsprozess besitzt ein beschriebenes Verfahren.
+hasStep: Procedure, HowToSection -> ProcessStep -- Hat Schritt -- Ein Verfahren oder Abschnitt enthält einen geordneten Schritt.
+hasSection: HowTo -> HowToSection -- Hat Abschnitt -- Eine Anleitung gliedert sich in Abschnitte.
+precedes: ProcessStep -> ProcessStep -- Geht voraus -- Ein Schritt ist unmittelbarer Vorgänger eines anderen Schritts.
+branchesTo: ProcessStep -> ProcessStep -- Verzweigt zu -- Ein Schritt führt bedingt zu einem anderen Schritt.
+hasAlternativeStep: ProcessStep -> ProcessStep -- Hat Alternativschritt -- Ein Schritt kann durch eine Alternative ersetzt werden.
+hasTrigger: BusinessProcess, Procedure -> Trigger -- Hat Auslöser -- Ein Prozess oder Verfahren beginnt durch ein Ereignis.
+hasPrecondition: BusinessProcess, Procedure, ProcessStep -> Precondition -- Hat Vorbedingung -- Ein Ablauf verlangt eine Bedingung vor der Ausführung.
+hasPostcondition: BusinessProcess, Procedure, ProcessStep -> Postcondition -- Hat Nachbedingung -- Ein Ablauf stellt nach Ausführung eine Bedingung her.
+producesResult: BusinessActivity, Procedure -> ProcedureResult -- Erzeugt Ergebnis -- Eine Aktivität oder ein Verfahren liefert ein fachliches Ergebnis.
+actsOn: BusinessActivity -> BusinessObject -- Bearbeitet -- Eine Aktivität wirkt auf ein Geschäftsobjekt.
+reads: BusinessActivity -> BusinessObject -- Liest -- Eine Aktivität liest ein Geschäftsobjekt ohne es zwingend zu verändern.
+creates: BusinessActivity -> BusinessObject -- Erzeugt -- Eine Aktivität erzeugt ein Geschäftsobjekt.
+updates: BusinessActivity -> BusinessObject -- Ändert -- Eine Aktivität verändert ein bestehendes Geschäftsobjekt.
+deletes: BusinessActivity -> BusinessObject -- Löscht -- Eine Aktivität entfernt oder storniert ein Geschäftsobjekt.
+performedBy: BusinessActivity -> Agent -- Ausgeführt durch -- Ein Akteur führt eine Geschäftsaktivität aus.
+requiresRole: BusinessActivity, SoftwareFunction -> Role -- Benötigt Rolle -- Eine Aktivität oder Funktion setzt eine Rolle voraus.
+usesTool: HowToStep -> HowToTool -- Verwendet Hilfsmittel -- Ein Anleitungsschritt benötigt ein Werkzeug.
+usesSupply: HowToStep -> HowToSupply -- Verwendet Einsatzmittel -- Ein Anleitungsschritt benötigt eine Ressource.
+providesTip: Procedure -> HowToTip -- Hat Hinweis -- Ein Verfahren besitzt einen ergänzenden Hinweis.
+governedBy: Entity -> BusinessRule -- Geregelt durch -- Ein Element unterliegt einer Geschäftsregel.
+appliesTo: BusinessRule -> Entity -- Gilt für -- Eine Geschäftsregel bezieht sich auf ein Element.
+appliesInScope: BusinessRule -> ConfigurationScope -- Gilt im Bereich -- Eine Geschäftsregel besitzt einen fachlichen Geltungsbereich.
+hasCondition: BusinessRule -> Condition -- Hat Bedingung -- Eine Geschäftsregel hängt von einer Bedingung ab.
+hasException: BusinessRule -> ExceptionCondition -- Hat Ausnahme -- Eine Geschäftsregel besitzt eine ausdrücklich belegte Ausnahme.
+permits: PermissionRule -> BusinessActivity -- Erlaubt -- Eine Erlaubnisregel gestattet eine Aktivität.
+prohibits: ProhibitionRule -> BusinessActivity -- Verbietet -- Eine Verbotsregel untersagt eine Aktivität.
+validates: ValidationRule -> Entity -- Validiert -- Eine Validierungsregel prüft ein Element.
+calculates: CalculationRule -> Metric -- Berechnet -- Eine Berechnungsregel bestimmt eine Kennzahl.
+allOf: ConditionGroup -> Condition -- Alle Bedingungen -- Eine Gruppe verlangt die Erfüllung aller Bedingungen.
+anyOf: ConditionGroup -> Condition -- Mindestens eine Bedingung -- Eine Gruppe verlangt mindestens eine erfüllte Bedingung.
+negates: Condition -> Condition -- Negiert -- Eine Bedingung kehrt die Aussage einer anderen Bedingung um.
+transitionsFrom: StateTransition -> BusinessState -- Wechselt von -- Ausgangszustand eines Zustandsübergangs.
+transitionsTo: StateTransition -> BusinessState -- Wechselt zu -- Zielzustand eines Zustandsübergangs.
+triggeredBy: StateTransition -> BusinessEvent -- Ausgelöst durch -- Ein Ereignis löst einen Zustandsübergang aus.
+resultsIn: BusinessActivity -> BusinessState -- Führt zu Status -- Eine Aktivität führt zu einem fachlichen Zustand.
+hasDocumentStatusCondition: Condition -> DocumentStatus -- Prüft Belegstatus -- Eine Bedingung bezieht sich auf einen Belegstatus.
+memberOf: Agent -> Organization -- Mitglied von -- Ein Akteur gehört einer Organisation an.
+hasUnit: Organization -> OrganizationalUnit -- Hat Organisationseinheit -- Eine Organisation besitzt eine untergeordnete Einheit.
+unitOf: OrganizationalUnit -> Organization -- Einheit von -- Eine Organisationseinheit gehört zu einer Organisation.
+holdsRole: Agent -> Role -- Hat Rolle -- Ein Akteur nimmt eine Rolle ein.
+roleIn: Role -> Organization -- Rolle in -- Eine Rolle gilt innerhalb einer Organisation.
+assignedRole: User, UserGroup -> UserRole -- Zugewiesene Benutzerrolle -- Ein Benutzer oder eine Gruppe besitzt eine Benutzerrolle.
+requiresDifferentActor: BusinessRule -> Role -- Erfordert anderen Akteur -- Eine Regel verlangt personelle Trennung für eine Rolle.
+comprisesCatalogueLine: Catalogue -> CatalogueLine -- Enthält Katalogposition -- Ein Katalog umfasst eine oder mehrere Positionen.
+describesItem: CatalogueLine -> Item -- Beschreibt Artikel -- Eine Katalogposition beschreibt einen Artikel.
+hasItemProperty: Item -> ItemProperty -- Hat Artikeleigenschaft -- Ein Artikel besitzt eine klassifizierte Eigenschaft.
+hasPrice: CatalogueLine, OrderLine, InvoiceLine -> Price -- Hat Preis -- Eine Position besitzt eine Preisangabe.
+hasQuantity: OrderLine, DespatchLine, ReceiptAdviceLine, InvoiceLine -> Quantity -- Hat Menge -- Eine Position besitzt eine Mengenangabe.
+hasMonetaryValue: Price, Payment, Posting -> MonetaryValue -- Hat Geldwert -- Ein Preis, eine Zahlung oder Buchung besitzt einen Geldbetrag.
+specifiesBuyer: Order, OrderResponse, ReceiptAdvice, Invoice -> Buyer -- Benennt Käufer -- Ein Beleg benennt die Käuferrolle.
+specifiesSeller: Catalogue, Order, OrderResponse, Invoice, RemittanceAdvice -> Seller -- Benennt Verkäufer -- Ein Beleg benennt die Verkäuferrolle.
+specifiesPayee: Invoice, Payment -> Payee -- Benennt Zahlungsempfänger -- Ein Beleg benennt den Empfänger einer Zahlung.
+specifiesConsignee: Order, DespatchAdvice, ReceiptAdvice -> Consignee -- Benennt Warenempfänger -- Ein Beleg benennt den Empfänger einer Lieferung.
+specifiesInvoicee: Order, Invoice -> Invoicee -- Benennt Rechnungsempfänger -- Ein Beleg benennt die rechnungsverarbeitende Rolle.
+specifiesDespatcher: Order, DespatchAdvice -> Despatcher -- Benennt Versender -- Ein Beleg benennt die versendende Rolle.
+specifiesCarrier: DespatchAdvice -> Carrier -- Benennt Frachtführer -- Eine Versandanzeige benennt die Transportrolle.
+comprisesOrderLine: Order -> OrderLine -- Enthält Bestellposition -- Eine Bestellung umfasst Bestellpositionen.
+respondsToOrder: OrderResponse -> Order -- Antwortet auf Bestellung -- Eine Bestellantwort bezieht sich auf eine Bestellung.
+comprisesOrderResponseLine: OrderResponse -> OrderResponseLine -- Enthält Antwortposition -- Eine Bestellantwort umfasst Positionsantworten.
+respondsToOrderLine: OrderResponseLine -> OrderLine -- Antwortet auf Bestellposition -- Eine Positionsantwort bezieht sich auf eine Bestellposition.
+changesOrder: OrderChange -> Order -- Ändert Bestellung -- Eine Bestelländerung bezieht sich auf eine Bestellung.
+cancelsOrder: OrderCancellation -> Order -- Storniert Bestellung -- Eine Stornierung bezieht sich auf eine Bestellung.
+refersToCatalogue: Order -> Catalogue -- Verweist auf Katalog -- Eine Bestellung referenziert einen Katalog.
+refersToCatalogueLine: OrderLine -> CatalogueLine -- Verweist auf Katalogposition -- Eine Bestellposition referenziert eine Katalogposition.
+refersToContract: Order -> Contract -- Verweist auf Vertrag -- Eine Bestellung basiert auf einem Vertrag.
+hasDeliveryInformation: Order, Invoice -> DeliveryInformation -- Hat Lieferinformation -- Ein Beleg enthält Angaben zur Lieferung.
+refersToOrder: DespatchAdvice, ReceiptAdvice, Invoice -> Order -- Verweist auf Bestellung -- Ein Folgebeleg referenziert die zugrunde liegende Bestellung.
+comprisesDespatchLine: DespatchAdvice -> DespatchLine -- Enthält Versandposition -- Eine Versandanzeige umfasst Versandpositionen.
+fulfilsOrderLine: DespatchLine -> OrderLine -- Erfüllt Bestellposition -- Eine Versandposition erfüllt eine Bestellposition.
+comprisesReceiptAdviceLine: ReceiptAdvice -> ReceiptAdviceLine -- Enthält Empfangsposition -- Eine Empfangsbestätigung umfasst Empfangspositionen.
+acknowledgesDespatchLine: ReceiptAdviceLine -> DespatchLine -- Bestätigt Versandposition -- Eine Empfangsposition bestätigt eine Versandposition.
+comprisesInvoiceLine: Invoice -> InvoiceLine -- Enthält Rechnungsposition -- Eine Rechnung umfasst Rechnungspositionen.
+refersToOrderLine: InvoiceLine -> OrderLine -- Verweist auf Bestellposition -- Eine Rechnungsposition referenziert eine Bestellposition.
+hasTaxInformation: Order, OrderLine, Invoice, InvoiceLine -> TaxInformation -- Hat Steuerinformation -- Ein Beleg oder eine Position besitzt Steuerangaben.
+hasAmountDue: Invoice -> MonetaryValue -- Hat Zahlbetrag -- Eine Rechnung besitzt einen fälligen Gesamtbetrag.
+hasPaymentInstructions: Invoice -> PaymentInstructionsInformation -- Hat Zahlungsinformation -- Eine Rechnung enthält Angaben zur Zahlung.
+paymentFor: Payment -> Invoice -- Zahlung für -- Eine Zahlung begleicht eine Rechnung.
+receivedBy: Payment -> Payee -- Empfangen durch -- Eine Zahlung wird von einem Zahlungsempfänger erhalten.
+remitsFor: RemittanceAdvice -> Invoice -- Avisiert Rechnung -- Ein Zahlungsavis ordnet eine Zahlung einer Rechnung zu.
+creditNoteFor: CreditNote -> Invoice -- Gutschrift zu -- Eine Gutschrift korrigiert eine Rechnung.
+comprisesCreditNoteLine: CreditNote -> CreditNoteLine -- Enthält Gutschriftsposition -- Eine Gutschrift umfasst Positionen.
+postedTo: Posting -> LedgerAccount -- Gebucht auf -- Eine Buchung wird einem Sachkonto zugeordnet.
+assignedToCostCenter: BusinessObject -> CostCenter -- Zugeordnet zu Kostenstelle -- Ein Geschäftsobjekt wird einer Kostenstelle zugeordnet.
+createsPosting: BusinessActivity -> Posting -- Erzeugt Buchung -- Eine Geschäftsaktivität erzeugt eine Buchung.
+postingFor: Posting -> AccountingDocument -- Buchung für -- Eine Buchung beruht auf einem Buchhaltungsbeleg.
+settles: Payment -> Invoice -- Begleicht -- Eine Zahlung gleicht eine Rechnung ganz oder teilweise aus.
+supportedBy: Entity -> Evidence -- Belegt durch -- Eine Aussage oder ein Element wird durch Evidenz gestützt.
+derivedFrom: Evidence -> SourceArtifact -- Abgeleitet aus -- Ein Beleg stammt aus einem Quellenartefakt.
+hasRevision: SourceDocument -> SourceRevision -- Hat Revision -- Ein Quelldokument besitzt eine bestimmte Fassung.
+containedIn: SourceSection, SourceTable, SourceTableRow -> SourceArtifact -- Enthalten in -- Ein Quellenbestandteil liegt in einem übergeordneten Artefakt.
+documents: SourceSection, SourceTableRow -> Entity -- Dokumentiert -- Ein Quellenbestandteil beschreibt ein fachliches Element.
+inScheme: ControlledTerm -> ConceptScheme -- In Begriffssystem -- Ein kontrollierter Begriff gehört zu einem Begriffssystem.
+exactMatch: Entity -> Entity -- Exakte Entsprechung -- Zwei Begriffe besitzen dieselbe fachliche Bedeutung. -- symmetric
+closeMatch: Entity -> Entity -- Nahe Entsprechung -- Zwei Begriffe sind ähnlich, aber nicht vollständig identisch. -- symmetric
+broaderMatch: ControlledTerm -> ControlledTerm -- Oberbegriff -- Ein Begriff ist allgemeiner als ein anderer Begriff.
+narrowerMatch: ControlledTerm -> ControlledTerm -- Unterbegriff -- Ein Begriff ist spezieller als ein anderer Begriff.

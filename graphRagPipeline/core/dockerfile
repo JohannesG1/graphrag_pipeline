@@ -1,0 +1,32 @@
+# syntax=docker/dockerfile:1
+
+FROM node:22-bookworm-slim AS erp-asciidoc
+WORKDIR /parser
+COPY application/mach/asciidoc/package*.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund
+
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+COPY application/mach/requirements.txt ./erp-requirements.txt
+
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python -m pip install -r requirements.txt -r erp-requirements.txt
+
+RUN apt-get update && apt-get install -y --no-install-recommends libstdc++6 && rm -rf /var/lib/apt/lists/*
+COPY --from=erp-asciidoc /usr/local/bin/node /usr/local/bin/node
+
+RUN useradd --create-home --uid 10001 appuser
+
+COPY --chown=appuser:appuser application/ ./application/
+COPY --from=erp-asciidoc --chown=appuser:appuser /parser/node_modules/ ./application/mach/asciidoc/node_modules/
+
+ENV PYTHONUNBUFFERED=1
+ENV HOME=/home/appuser
+EXPOSE 8000
+
+USER 10001
+
+CMD ["uvicorn", "Main:app", "--app-dir", "application", "--host", "0.0.0.0", "--port", "8000"]

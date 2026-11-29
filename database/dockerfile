@@ -1,0 +1,5 @@
+FROM neo4j:5.26
+
+EXPOSE 7474 7687
+
+VOLUME ["/data", "/logs", "/var/lib/neo4j/import", "/plugins"]

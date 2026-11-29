@@ -1,0 +1,4 @@
+# Nur was der Benchmark importiert - neo4j und dspy-ai lagen ungenutzt hier.
+datasets==4.8.5
+pydantic==2.12.5
+requests==2.34.2

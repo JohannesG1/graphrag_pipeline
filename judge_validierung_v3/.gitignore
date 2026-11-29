@@ -1,0 +1,13 @@
+/faelle_v3.jsonl
+/schluessel_v3.json
+/urteile_v3.jsonl
+/urteile_v3_block_*.jsonl
+/urteile_v3.tmp
+/naechster_fall_v3.py
+/urteil_speichern_v3.py
+/block_v3.py
+/zusammenfuehren_v3.py
+/gesamtbericht_erstellen.py
+/mach_antworten_gesamt.jsonl
+/MACH_ANTWORTEN_GESAMT.md
+/__pycache__/

@@ -1,0 +1,14 @@
+# Runtime dependencies for the deployed GraphRAG API.
+# Local model experiments and tests intentionally live outside this image.
+cerebras-cloud-sdk==1.91.0
+dspy==3.1.3
+fastapi==0.135.2
+neo4j==5.28.1
+networkx==3.6.1
+pydantic==2.12.5
+# networkx.pagerank delegates to _pagerank_scipy - scipy is a hard runtime dep.
+scipy==1.17.1
+requests==2.34.2
+uvicorn==0.42.0
+rdflib==7.6.0
+pypdf==6.10.2

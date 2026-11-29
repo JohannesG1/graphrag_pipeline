@@ -1,0 +1,6 @@
+datasets
+neo4j
+pydantic
+requests
+sentence-transformers
+torch

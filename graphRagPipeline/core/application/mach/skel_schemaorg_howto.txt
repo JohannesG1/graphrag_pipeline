@@ -1,0 +1,342 @@
+## Klassen (Klasse < Oberklasse -- Label)
+AcceptAction < AllocateAction -- AcceptAction
+AchieveAction < Action -- AchieveAction
+Action < Thing -- Action
+ActionStatusType < StatusEnumeration -- ActionStatusType
+ActivateAction < ControlAction -- ActivateAction
+AddAction < UpdateAction -- AddAction
+AgreeAction < ReactAction -- AgreeAction
+AllocateAction < OrganizeAction -- AllocateAction
+AppendAction < InsertAction -- AppendAction
+ApplyAction < OrganizeAction -- ApplyAction
+ArriveAction < MoveAction -- ArriveAction
+AskAction < CommunicateAction -- AskAction
+AssessAction < Action -- AssessAction
+AssignAction < AllocateAction -- AssignAction
+AuthenticateAction < ControlAction -- AuthenticateAction
+AuthorizeAction < AllocateAction -- AuthorizeAction
+BefriendAction < InteractAction -- BefriendAction
+BookmarkAction < OrganizeAction -- BookmarkAction
+BorrowAction < TransferAction -- BorrowAction
+BuyAction < TradeAction -- BuyAction
+CancelAction < PlanAction -- CancelAction
+CheckAction < FindAction -- CheckAction
+CheckInAction < CommunicateAction -- CheckInAction
+CheckOutAction < CommunicateAction -- CheckOutAction
+ChooseAction < AssessAction -- ChooseAction
+CommentAction < CommunicateAction -- CommentAction
+CommunicateAction < InteractAction -- CommunicateAction
+ConfirmAction < InformAction -- ConfirmAction
+ConsumeAction < Action -- ConsumeAction
+ControlAction < Action -- ControlAction
+CookAction < CreateAction -- CookAction
+CreateAction < Action -- CreateAction
+CreativeWork < Thing -- CreativeWork
+DeactivateAction < ControlAction -- DeactivateAction
+DeleteAction < UpdateAction -- DeleteAction
+DepartAction < MoveAction -- DepartAction
+DisagreeAction < ReactAction -- DisagreeAction
+DiscoverAction < FindAction -- DiscoverAction
+DislikeAction < ReactAction -- DislikeAction
+DonateAction < TransferAction -- DonateAction
+DownloadAction < TransferAction -- DownloadAction
+DrawAction < CreateAction -- DrawAction
+DrinkAction < ConsumeAction -- DrinkAction
+EatAction < ConsumeAction -- EatAction
+EndorseAction < ReactAction -- EndorseAction
+ExerciseAction < PlayAction -- ExerciseAction
+FilmAction < CreateAction -- FilmAction
+FindAction < Action -- FindAction
+FollowAction < InteractAction -- FollowAction
+GiveAction < TransferAction -- GiveAction
+HowTo < CreativeWork -- HowTo
+HowToDirection < CreativeWork -- HowToDirection
+HowToItem < ListItem -- HowToItem
+HowToSection < CreativeWork -- HowToSection
+HowToStep < CreativeWork -- HowToStep
+HowToSupply < HowToItem -- HowToSupply
+HowToTip < CreativeWork -- HowToTip
+HowToTool < HowToItem -- HowToTool
+IgnoreAction < AssessAction -- IgnoreAction
+InformAction < CommunicateAction -- InformAction
+InsertAction < AddAction -- InsertAction
+InstallAction < ConsumeAction -- InstallAction
+InteractAction < Action -- InteractAction
+InviteAction < CommunicateAction -- InviteAction
+JoinAction < InteractAction -- JoinAction
+LeaveAction < InteractAction -- LeaveAction
+LendAction < TransferAction -- LendAction
+LikeAction < ReactAction -- LikeAction
+ListenAction < ConsumeAction -- ListenAction
+LoginAction < ControlAction -- LoginAction
+LoseAction < AchieveAction -- LoseAction
+MarryAction < InteractAction -- MarryAction
+MoneyTransfer < TransferAction -- MoneyTransfer
+MoveAction < Action -- MoveAction
+OrderAction < TradeAction -- OrderAction
+OrganizeAction < Action -- OrganizeAction
+PaintAction < CreateAction -- PaintAction
+PayAction < TradeAction -- PayAction
+PerformAction < PlayAction -- PerformAction
+PhotographAction < CreateAction -- PhotographAction
+PlanAction < OrganizeAction -- PlanAction
+PlayAction < Action -- PlayAction
+PlayGameAction < ConsumeAction -- PlayGameAction
+PreOrderAction < TradeAction -- PreOrderAction
+PrependAction < InsertAction -- PrependAction
+QuoteAction < TradeAction -- QuoteAction
+ReactAction < AssessAction -- ReactAction
+ReadAction < ConsumeAction -- ReadAction
+ReceiveAction < TransferAction -- ReceiveAction
+RegisterAction < InteractAction -- RegisterAction
+RejectAction < AllocateAction -- RejectAction
+RentAction < TradeAction -- RentAction
+ReplaceAction < UpdateAction -- ReplaceAction
+ReplyAction < CommunicateAction -- ReplyAction
+ReserveAction < PlanAction -- ReserveAction
+ResetPasswordAction < ControlAction -- ResetPasswordAction
+ResumeAction < ControlAction -- ResumeAction
+ReturnAction < TransferAction -- ReturnAction
+ReviewAction < AssessAction -- ReviewAction
+RsvpAction < InformAction -- RsvpAction
+ScheduleAction < PlanAction -- ScheduleAction
+SearchAction < Action -- SearchAction
+SeekToAction < Action -- SeekToAction
+SellAction < TradeAction -- SellAction
+SendAction < TransferAction -- SendAction
+ShareAction < CommunicateAction -- ShareAction
+SolveMathAction < Action -- SolveMathAction
+SubscribeAction < InteractAction -- SubscribeAction
+SuspendAction < ControlAction -- SuspendAction
+TakeAction < TransferAction -- TakeAction
+Thing < - -- Thing
+TieAction < AchieveAction -- TieAction
+TipAction < TradeAction -- TipAction
+TrackAction < FindAction -- TrackAction
+TradeAction < Action -- TradeAction
+TransferAction < Action -- TransferAction
+TravelAction < MoveAction -- TravelAction
+UnRegisterAction < InteractAction -- UnRegisterAction
+UpdateAction < Action -- UpdateAction
+UseAction < ConsumeAction -- UseAction
+ViewAction < ConsumeAction -- ViewAction
+VoteAction < ChooseAction -- VoteAction
+WantAction < ReactAction -- WantAction
+WatchAction < ConsumeAction -- WatchAction
+WearAction < UseAction -- WearAction
+WinAction < AchieveAction -- WinAction
+WriteAction < CreateAction -- WriteAction
+
+## Properties (Property: Domain -> Range)
+about: CommunicateAction, CreativeWork -> Thing
+abstract: CreativeWork -> Text
+accessMode: CreativeWork -> Text
+accessModeSufficient: CreativeWork -> ItemList
+accessibilityAPI: CreativeWork -> Text
+accessibilityControl: CreativeWork -> Text
+accessibilityFeature: CreativeWork -> Text
+accessibilityHazard: CreativeWork -> Text
+accessibilitySummary: CreativeWork -> Text
+accountablePerson: CreativeWork -> Person
+acquireLicensePage: CreativeWork -> CreativeWork, URL
+actionAccessibilityRequirement: ConsumeAction -> ActionAccessSpecification
+actionOption: ChooseAction -> Text, Thing
+actionProcess: Action -> HowTo
+actionStatus: Action -> ActionStatusType
+additionalNumberOfGuests: RsvpAction -> Number
+additionalType: Thing -> Text, URL
+afterMedia: HowToDirection -> MediaObject, URL
+agent: Action -> Organization, Person
+aggregateRating: CreativeWork -> AggregateRating
+alternateName: Thing -> Text
+alternativeHeadline: CreativeWork -> Text
+amount: MoneyTransfer -> MonetaryAmount, Number
+archivedAt: CreativeWork -> URL, WebPage
+assesses: CreativeWork -> DefinedTerm, Text
+associatedMedia: CreativeWork -> MediaObject
+audience: CreativeWork, PlayAction -> Audience
+audio: CreativeWork -> AudioObject, Clip, MusicRecording
+author: CreativeWork -> Organization, Person
+award: CreativeWork -> Text
+awards: CreativeWork -> Text
+beforeMedia: HowToDirection -> MediaObject, URL
+beneficiaryBank: MoneyTransfer -> BankOrCreditUnion, Text
+borrower: LendAction -> Person
+buyer: SellAction -> Organization, Person
+candidate: VoteAction -> Person
+character: CreativeWork -> Person
+citation: CreativeWork -> CreativeWork, Text
+collection: UpdateAction -> Thing
+comment: CreativeWork, RsvpAction -> Comment
+commentCount: CreativeWork -> Integer
+conditionsOfAccess: CreativeWork -> Text
+contentLocation: CreativeWork -> Place
+contentRating: CreativeWork -> Rating, Text
+contentReferenceTime: CreativeWork -> DateTime
+contributor: CreativeWork -> Organization, Person
+copyrightHolder: CreativeWork -> Organization, Person
+copyrightNotice: CreativeWork -> Text
+copyrightYear: CreativeWork -> Number
+correction: CreativeWork -> CorrectionComment, Text, URL
+countryOfOrigin: CreativeWork -> Country
+course: ExerciseAction -> Place
+creativeWorkStatus: CreativeWork -> DefinedTerm, Text
+creator: CreativeWork -> Organization, Person
+creditText: CreativeWork -> Text
+dateCreated: CreativeWork -> Date, DateTime
+dateModified: CreativeWork -> Date, DateTime
+datePublished: CreativeWork -> Date, DateTime
+deliveryMethod: OrderAction, ReceiveAction, SendAction, TrackAction -> DeliveryMethod
+description: Thing -> Text, TextObject
+diet: ExerciseAction -> Diet
+digitalSourceType: CreativeWork -> IPTCDigitalSourceEnumeration
+disambiguatingDescription: Thing -> Text
+discussionUrl: CreativeWork -> URL
+displayLocation: CreativeWork -> Place
+distance: ExerciseAction, TravelAction -> Distance
+duringMedia: HowToDirection -> MediaObject, URL
+editEIDR: CreativeWork -> Text, URL
+editor: CreativeWork -> Person
+eduQuestionType: SolveMathAction -> Text
+educationalAlignment: CreativeWork -> AlignmentObject
+educationalLevel: CreativeWork -> DefinedTerm, Text, URL
+educationalUse: CreativeWork -> DefinedTerm, Text
+encoding: CreativeWork -> MediaObject
+encodingFormat: CreativeWork -> Text, URL
+encodings: CreativeWork -> MediaObject
+endTime: Action -> DateTime, Time
+endorsee: EndorseAction -> Organization, Person
+entertainmentBusiness: PerformAction -> EntertainmentBusiness
+error: Action -> Thing
+estimatedCost: HowTo, HowToSupply -> MonetaryAmount, Text
+event: InformAction, InviteAction, JoinAction, LeaveAction, PlayAction -> Event
+exampleOfWork: CreativeWork -> CreativeWork
+exerciseCourse: ExerciseAction -> Place
+exercisePlan: ExerciseAction -> ExercisePlan
+exerciseRelatedDiet: ExerciseAction -> Diet
+exerciseType: ExerciseAction -> Text
+expectsAcceptanceOf: ConsumeAction -> Offer
+expires: CreativeWork -> Date, DateTime
+fileFormat: CreativeWork -> Text, URL
+followee: FollowAction -> Organization, Person
+foodEstablishment: CookAction -> FoodEstablishment, Place
+foodEvent: CookAction -> FoodEvent
+fromLocation: ExerciseAction, MoveAction, TransferAction -> Place
+funder: CreativeWork -> Organization, Person
+funding: CreativeWork -> Grant
+gameAvailabilityType: PlayGameAction -> GameAvailabilityEnumeration, Text
+genre: CreativeWork -> DefinedTerm, Text, URL
+hasPart: CreativeWork -> CreativeWork
+headline: CreativeWork -> Text
+identifier: Thing -> PropertyValue, Text, URL
+image: Thing -> ImageObject, URL
+inLanguage: CommunicateAction, CreativeWork, WriteAction -> Language, Text
+instrument: Action -> Thing
+interactionStatistic: CreativeWork -> InteractionCounter
+interactivityType: CreativeWork -> Text
+interpretedAsClaim: CreativeWork -> Claim
+isAccessibleForFree: CreativeWork -> Boolean
+isBasedOn: CreativeWork -> CreativeWork, Product, URL
+isBasedOnUrl: CreativeWork -> CreativeWork, Product, URL
+isFamilyFriendly: CreativeWork -> Boolean
+isPartOf: CreativeWork -> CreativeWork, URL
+keywords: CreativeWork -> DefinedTerm, Text, URL
+landlord: RentAction -> Organization, Person
+language: CommunicateAction, WriteAction -> Language
+learningResourceType: CreativeWork -> DefinedTerm, Text
+lender: BorrowAction -> Organization, Person
+license: CreativeWork -> CreativeWork, URL
+location: Action -> Place, PostalAddress, Text, VirtualLocation
+locationCreated: CreativeWork -> Place
+loser: WinAction -> Person
+mainEntity: CreativeWork -> Thing
+mainEntityOfPage: Thing -> CreativeWork, URL
+maintainer: CreativeWork -> Organization, Person
+material: CreativeWork -> Product, Text, URL
+materialExtent: CreativeWork -> QuantitativeValue, Text
+mentions: CreativeWork -> Thing
+name: Thing -> Text
+object: Action -> Thing
+offers: CreativeWork -> Demand, Offer
+opponent: ExerciseAction -> Person
+option: ChooseAction -> Text, Thing
+owner: Thing -> Organization, Person
+participant: Action -> Organization, Person
+pattern: CreativeWork -> DefinedTerm, Text
+performTime: HowTo, HowToDirection -> Duration
+position: CreativeWork -> Integer, Text
+potentialAction: Thing -> Action
+prepTime: HowTo, HowToDirection -> Duration
+price: DonateAction, TradeAction -> Number, Text
+priceCurrency: DonateAction, TradeAction -> Text
+priceSpecification: DonateAction, TradeAction -> PriceSpecification
+producer: CreativeWork -> Organization, Person
+provider: Action, CreativeWork -> Organization, Person
+publication: CreativeWork -> PublicationEvent
+publisher: CreativeWork -> Organization, Person
+publisherImprint: CreativeWork -> Organization
+publishingPrinciples: CreativeWork -> CreativeWork, URL
+query: SearchAction -> Text
+question: AskAction -> Question
+realEstateAgent: RentAction -> RealEstateAgent
+recipe: CookAction -> Recipe
+recipient: AuthorizeAction, CommunicateAction, DonateAction, GiveAction, PayAction, ReturnAction, SendAction, TipAction -> Audience, ContactPoint, Organization, Person
+recordedAt: CreativeWork -> Event
+releasedEvent: CreativeWork -> PublicationEvent
+replacee: ReplaceAction -> Thing
+replacer: ReplaceAction -> Thing
+requiredQuantity: HowToItem -> Number, QuantitativeValue, Text
+result: Action -> Thing
+resultComment: CommentAction, ReplyAction -> Comment
+resultReview: ReviewAction -> Review
+review: CreativeWork -> Review
+reviews: CreativeWork -> Review
+rsvpResponse: RsvpAction -> RsvpResponseType
+sameAs: Thing -> URL
+scheduledTime: PlanAction -> Date, DateTime
+schemaVersion: CreativeWork -> Text, URL
+sdDatePublished: CreativeWork -> Date
+sdLicense: CreativeWork -> CreativeWork, URL
+sdPublisher: CreativeWork -> Organization, Person
+seller: BuyAction -> Organization, Person
+sender: ReceiveAction -> Audience, Organization, Person
+size: CreativeWork -> DefinedTerm, QuantitativeValue, SizeSpecification, Text
+sourceOrganization: CreativeWork -> Organization
+spatial: CreativeWork -> Place
+spatialCoverage: CreativeWork -> Place
+sponsor: CreativeWork -> Organization, Person
+sportsActivityLocation: ExerciseAction -> SportsActivityLocation
+sportsEvent: ExerciseAction -> SportsEvent
+sportsTeam: ExerciseAction -> SportsTeam
+startOffset: SeekToAction -> HyperTocEntry, Number
+startTime: Action -> DateTime, Time
+step: HowTo -> CreativeWork, HowToSection, HowToStep, Text
+steps: HowTo, HowToSection -> CreativeWork, ItemList, Text
+subjectOf: Thing -> CreativeWork, Event
+supply: HowTo, HowToDirection -> HowToSupply, Text
+target: Action -> EntryPoint, URL
+targetCollection: UpdateAction -> Thing
+teaches: CreativeWork -> DefinedTerm, Text
+temporal: CreativeWork -> DateTime, Text
+temporalCoverage: CreativeWork -> DateTime, Text, URL
+text: CreativeWork -> Text
+thumbnail: CreativeWork -> ImageObject
+thumbnailUrl: CreativeWork -> URL
+timeRequired: CreativeWork -> Duration
+toLocation: ExerciseAction, InsertAction, MoveAction, TransferAction -> Place
+tool: HowTo, HowToDirection -> HowToTool, Text
+totalTime: HowTo, HowToDirection -> Duration
+translationOfWork: CreativeWork -> CreativeWork
+translator: CreativeWork -> Organization, Person
+typicalAgeRange: CreativeWork -> Text
+url: Thing -> URL
+usageInfo: CreativeWork -> CreativeWork, URL
+vendor: BuyAction -> Organization, Person
+version: CreativeWork -> Number, Text
+video: CreativeWork -> Clip, VideoObject
+warrantyPromise: BuyAction, SellAction -> WarrantyPromise
+winner: LoseAction -> Person
+wordCount: CreativeWork -> Integer
+workExample: CreativeWork -> CreativeWork
+workTranslation: CreativeWork -> CreativeWork
+yield: HowTo -> QuantitativeValue, Text

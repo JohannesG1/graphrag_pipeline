@@ -1,0 +1,13 @@
+# Version aligned with the current stable Ragas API used by this program.
+ragas==0.4.3
+openai>=1.99.5,<3
+requests>=2.32,<3
+
+# Ragas 0.4.3 imports the legacy VertexAI compatibility module that was removed
+# in langchain-community 0.4.2.
+langchain-community==0.4.1
+rapidfuzz>=3.9,<4
+
+# Loaders for the document formats accepted by the CLI.
+pypdf>=5,<7
+python-docx>=1.1,<2

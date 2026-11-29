@@ -1,0 +1,6 @@
+results*
+upgraded_new_*
+tests/
+__pycache__
+*.pyc
+*.log

@@ -1,0 +1,65 @@
+/.venv/
+/.hf_cache/
+/.vscode/
+/.idea/
+/my_chroma_backup/
+/neo4j-backups/full-indexed-*/
+/datenaufbereiten/figures/
+/output/
+# Tokenprotokolle der Indexierung, eine Datei je Core-Prozess.
+graphRagPipeline/core/output/
+/tmp/
+/graphRagPipeline/core/.cache/
+**/.env
+**/__pycache__/
+**/*.py[cod]
+
+# Claude Code / ChatGPT agent tooling and session state
+/.agents/
+**/.claude/
+/.codex/
+/.cursor/
+/.chatgpt/
+**/.claude-trace/
+.aider*
+# Local-only notes, intentionally never tracked.
+/CLAUDE.md
+/AGENTS.md
+/claude-notes/
+/_to_delete/_claude*
+/_to_delete/git-index.lock.stale*
+
+# Prüfstand-Snapshots: abgeleitete Daten, mehrere hundert MB bis GB.
+/lab-snapshots/
+/wichtigeErgebnisse/
+/wichtigeErgebnisse/**
+# Prüfstand: Laufergebnisse und Aufzeichnungen sind abgeleitet.
+# lab-questions/ und lab-cells/ gehoeren bewusst NICHT hierher - ein
+# eingefrorenes Fragenset und die Zelldefinitionen muessen versioniert sein,
+# sonst sind zwei Laeufe nicht mehr vergleichbar.
+/lab-runs/
+/lab-cache/
+/bench/graph_rag/results/
+/bench/bench_mach_context/results/
+/graphRagPipeline/core/application/nerBenchmark/results/
+
+# ontologyLearning
+ontologyLearning/runs/
+ontologyLearning/uploads/
+/_to_delete/
+/database/graphdb/seeder/mach_bhb_seeder/docs/
+/test/graph_analysis_*/
+/judge_validierung/
+/judge_validierung_v2/
+/Claude outputs/
+/bench/bench_mach_context/results2/
+/bench/bench_mach_context/results_1200_newquestions/
+/bench/bench_mach_context/results_1200_newquestions_old_index/
+/bench/bench_mach_context/results_1200_updated_questions_graphrag_ontology/
+/bench/bench_mach_context/results_1200_updated_questions_graphrag_ontology_not_mach_specific_indexing/
+/bench/bench_mach_context/results_1200_updated_questions_graphrag_ontology_not_mach_specific_indexing_reranking/
+/bench/bench_mach_context/results_1200_updated_questions_graphrag_ontology_reranking/
+/bench/bench_mach_context/results_1200_updated_questions_untyped_basic_mach/
+/bench/bench_mach_context/results_1200_updated_questions_untyped_newindex/
+/bench/bench_mach_context/results_1200_updated_questions_vector/
+/bench/bench_mach_context/results_ircot/
