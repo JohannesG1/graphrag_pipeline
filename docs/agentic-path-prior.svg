@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-labelledby="title description">
+  <title id="title">The LLM plans the path, Python walks the graph</title>
+  <desc id="description">Ontology path prior in HippoRAG 2. An LLM classifies the question type and plans a typed path from an anchor entity, for example Inception (Film), directed_by Person, born_in City, validated against the ontology. Python looks up the anchor, checks its type and follows only matching typed edges for at most two steps. Entities reached by a complete path become extra restart seeds for Personalized PageRank with weight 0.1. If there is no plan, no anchor or the path breaks, only the native seeds are used. On the first 1,000 HotpotQA questions with HippoRAG 2 at k = 2, 290 questions had no usable anchor, 406 had an anchor but an incomplete path, 48 comparison questions found only some paths and the prior was active for 256. Where it was active, the judge score rose from 78.5 percent natively to 82.4 percent with typed query expansion and 86.3 percent with the prior. In the other groups the prior added nothing.</desc>
+  <defs>
+    <marker id="wire-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#516471"/></marker>
+    <marker id="retry-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a84a20"/></marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #192f3d; }
+      .heading { font-size: 30px; font-weight: 700; }
+      .scope { font-size: 16px; fill: #455d69; }
+      .label, .ai-label { font-weight: 700; font-size: 12.5px; letter-spacing: .3px; }
+      .label { fill: #4a5c6b; } .ai-label { fill: #086159; }
+      .step { font-size: 18px; font-weight: 650; }
+      .quote { font-size: 19px; font-weight: 600; }
+      .note { font-size: 14px; fill: #435c69; }
+      .mono { font-family: Consolas, "Courier New", monospace; font-size: 13.5px; fill: #192f3d; }
+      .accent { font-size: 14px; font-weight: 650; fill: #8e421e; }
+      .bar-dark { font-size: 14px; font-weight: 650; fill: #fff; }
+      .bar-light { font-size: 14px; font-weight: 650; fill: #2b4250; }
+      .num { font-size: 13px; font-weight: 700; fill: #fff; }
+      .canvas { fill: #fafbfc; } .human { fill: #fff; stroke: #aebdc5; stroke-width: 1.3; }
+      .ai { fill: #e9f5f2; stroke: #77a49b; stroke-width: 1.4; }
+      .rule { fill: #edf1f5; stroke: #92a4af; stroke-width: 1.4; }
+      .dot-ai { fill: #086159; } .dot-rule { fill: #4a5c6b; }
+      .wire, .retry { fill: none; stroke-linejoin: round; stroke-width: 2.2; }
+      .wire { stroke: #516471; } .retry { stroke: #a84a20; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="960" height="620" rx="14" class="canvas"/>
+  <text x="30" y="46" class="heading">The LLM plans the path, Python walks the graph</text>
+  <text x="30" y="74" class="scope">Ontology path prior in HippoRAG 2  ·  one planning step per question, every step falls back safely</text>
+
+  <g id="question">
+    <rect x="30" y="94" width="900" height="54" rx="10" class="human"/>
+    <text x="48" y="126" class="label">QUESTION  ·  ILLUSTRATIVE</text>
+    <text x="250" y="128" class="quote">“In which city was the director of Inception born?”</text>
+  </g>
+  <path d="M135 148 V175" class="wire" marker-end="url(#wire-head)"/>
+
+  <g id="classify">
+    <rect x="30" y="178" width="210" height="160" rx="10" class="ai"/>
+    <circle cx="55" cy="204" r="12" class="dot-ai"/><text x="55" y="209" class="num" text-anchor="middle">1</text>
+    <text x="75" y="209" class="ai-label">AI  /  CLASSIFY</text>
+    <text x="46" y="244" class="step">Question type</text>
+    <text x="46" y="272" class="note">bridge or comparison</text>
+    <text x="46" y="294" class="note">“unclear” → no plan</text>
+    <text x="46" y="320" class="note">here: bridge</text>
+  </g>
+  <path d="M240 258 H257" class="wire" marker-end="url(#wire-head)"/>
+
+  <g id="plan">
+    <rect x="260" y="178" width="210" height="160" rx="10" class="ai"/>
+    <circle cx="285" cy="204" r="12" class="dot-ai"/><text x="285" y="209" class="num" text-anchor="middle">2</text>
+    <text x="305" y="209" class="ai-label">AI  /  PLAN PATH</text>
+    <text x="276" y="244" class="step">Typed path</text>
+    <text x="276" y="270" class="mono">Inception (Film)</text>
+    <text x="276" y="290" class="mono">→ directed_by → Person</text>
+    <text x="276" y="310" class="mono">→ born_in → City</text>
+    <text x="276" y="330" class="note">checked against ontology</text>
+  </g>
+  <path d="M470 258 H487" class="wire" marker-end="url(#wire-head)"/>
+
+  <g id="walk">
+    <rect x="490" y="178" width="210" height="160" rx="10" class="rule"/>
+    <circle cx="515" cy="204" r="12" class="dot-rule"/><text x="515" y="209" class="num" text-anchor="middle">3</text>
+    <text x="535" y="209" class="label">PYTHON  /  WALK</text>
+    <text x="506" y="244" class="step">Map to the graph</text>
+    <text x="506" y="272" class="note">find anchor, check its type</text>
+    <text x="506" y="294" class="note">follow matching typed</text>
+    <text x="506" y="316" class="note">edges only, ≤ 2 steps</text>
+  </g>
+  <path d="M700 258 H717" class="wire" marker-end="url(#wire-head)"/>
+
+  <g id="seed">
+    <rect x="720" y="178" width="210" height="160" rx="10" class="rule"/>
+    <circle cx="745" cy="204" r="12" class="dot-rule"/><text x="745" y="209" class="num" text-anchor="middle">4</text>
+    <text x="765" y="209" class="label">PYTHON  /  SEED PPR</text>
+    <text x="736" y="244" class="step">Path prior</text>
+    <text x="736" y="272" class="note">reached entities become</text>
+    <text x="736" y="294" class="note">extra restart seeds</text>
+    <text x="736" y="316" class="note">native : prior = 0.9 : 0.1</text>
+  </g>
+  <path d="M825 338 V369" class="wire" marker-end="url(#wire-head)"/>
+
+  <path d="M135 338 V396 H717" class="retry" marker-end="url(#retry-head)"/>
+  <path d="M365 338 V396" class="retry"/>
+  <path d="M595 338 V396" class="retry"/>
+  <text x="40" y="424" class="accent">Fallback at every stage: no plan, no anchor or a broken path → native seeds only</text>
+
+  <g id="ppr">
+    <rect x="720" y="372" width="210" height="52" rx="10" class="rule"/>
+    <text x="736" y="394" class="label">PYTHON  /  HIPPORAG 2</text>
+    <text x="736" y="415" class="note">Personalized PageRank</text>
+  </g>
+
+  <text x="30" y="466" class="label">WHERE THE PLAN TAKES EFFECT  ·  FIRST 1,000 HOTPOTQA QUESTIONS, HIPPORAG 2, k = 2</text>
+  <g id="bar">
+    <rect x="30" y="478" width="261" height="40" rx="6" fill="#d9e1e7"/>
+    <rect x="292" y="478" width="364" height="40" fill="#c4d0d8"/>
+    <rect x="657" y="478" width="42" height="40" fill="#8fb8ae"/>
+    <rect x="700" y="478" width="230" height="40" rx="6" fill="#086159"/>
+    <text x="44" y="503" class="bar-light">290 · no usable anchor</text>
+    <text x="306" y="503" class="bar-light">406 · anchor found, path incomplete</text>
+    <text x="678" y="503" class="bar-light" text-anchor="middle">48</text>
+    <text x="714" y="503" class="bar-dark">256 · prior active</text>
+  </g>
+  <text x="30" y="546" class="note">Where the prior is active, the judge score rises from 78.5 % (native) to 82.4 % (typed query) and 86.3 % (with prior).</text>
+  <text x="30" y="568" class="note">In the other groups the prior adds nothing. Over all 1,000 questions: +1.2 pp from typed query expansion, +0.8 pp from the prior.</text>
+  <text x="30" y="596" class="note">48 = comparison questions with a path for only some of the compared entities.  Source: thesis, table 6.9.</text>
+</svg>
